@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Toolkit – Compress, Resize & Edit Photos for Windows</title>
+<meta name="description" content="Image Toolkit: batch photo compression, resize, format conversion, ID-photo sizing and a doodle/annotation editor for Windows 10 & 11.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1C2B'/%3E%3Cpath d='M18 26v-8h8M46 26v-8h-8M18 38v8h8M46 38v8h-8' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E5484D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1C2B;--ink2:#18293D;--paper:#F3F5F7;--card:#fff;--line:#D5DBE2;--blue:#2B6CFF;--red:#E5484D;--text:#1B2633;--muted:#5B6877;
+--hd:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--bd:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.6 var(--bd);color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--hd);line-height:1.1;letter-spacing:-.02em}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(15,28,43,.94);backdrop-filter:blur(8px);color:#fff}
+.bar{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--hd);text-decoration:none}
+nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:#C9D3DF}nav a:hover{color:#fff}
+.lang{display:flex;border:1px solid #3A4C61;border-radius:99px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;color:#C9D3DF}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.lang button:focus-visible{outline:3px solid #8FB2FF}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:72px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+.hero p.lead{margin:22px 0 30px;font-size:19px;color:#C9D3DF;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:600 16px var(--bd)}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#4C82FF}
+.btn.sec{border-color:#3A4C61;color:#fff}.btn.sec:hover{border-color:#8FA3BA}
+.meta{margin-top:26px;font-size:14px;color:#8FA3BA}
+/* editor mock */
+.mock{background:var(--ink2);border:1px solid #2A3E55;border-radius:14px;padding:12px;box-shadow:0 30px 60px -30px #000}
+.mock .tb{display:flex;gap:6px;margin-bottom:10px}.mock .tb i{width:10px;height:10px;border-radius:50%;background:#3A4C61}
+.photo{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:
+linear-gradient(180deg,#9CC4E8 0%,#E9D9B8 58%,transparent 58%),
+radial-gradient(120% 70% at 20% 100%,#3F6B4F 0 55%,transparent 56%),
+radial-gradient(120% 60% at 90% 105%,#2F5440 0 55%,transparent 56%),#2F5440}
+.sun{position:absolute;top:14%;right:16%;width:11%;aspect-ratio:1;border-radius:50%;background:#FFF1C2}
+.crop{position:absolute;inset:14% 12% 16% 10%;border:2px dashed #fff;box-shadow:0 0 0 999px rgba(15,28,43,.45)}
+.crop b{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--blue);border-radius:2px}
+.crop b:nth-child(1){left:-7px;top:-7px}.crop b:nth-child(2){right:-7px;top:-7px}.crop b:nth-child(3){left:-7px;bottom:-7px}.crop b:nth-child(4){right:-7px;bottom:-7px}
+.rr{position:absolute;left:30%;top:34%;width:34%;height:26%;border:3px solid var(--red);border-radius:12px}
+.tag{position:absolute;left:30%;top:24%;background:var(--red);color:#fff;font:600 13px var(--bd);padding:2px 10px;border-radius:6px}
+.stat{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#8FA3BA}
+.stat span:last-child{color:#7FE0A3;font-weight:600}
+/* sections */
+section{padding:84px 0}
+.head{max-width:640px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.head p{margin-top:14px;color:var(--muted);font-size:18px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;grid-column:span 4}
+.f.w{grid-column:span 8;background:var(--ink);color:#fff;border-color:var(--ink)}
+.f.w p{color:#C9D3DF}
+.f h3{font-size:21px;margin-bottom:8px}
+.f p{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid #3A4C61;border-radius:7px;padding:3px 10px;font-size:13.5px;font-weight:500}
+.sw{display:flex;gap:8px;margin-top:16px;align-items:center;font-size:13.5px;color:#C9D3DF}
+.sw i{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.fm{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.fm span{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 9px;font-size:13px;font-weight:600}
+/* activation */
+#activation{background:var(--card);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.steps li{padding:30px;counter-increment:s;border-right:1px solid var(--line)}
+.steps li:last-child{border:0}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font:700 18px var(--hd);margin-bottom:16px}
+.steps h3{font-size:20px;margin-bottom:8px}.steps p{color:var(--muted);font-size:15.5px}
+.mail{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.mail p{flex:1 1 280px}
+.mail code{display:inline-block;margin-top:4px;font:600 17px/1.4 ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 12px;word-break:break-all}
+.btn.out{background:#fff;border-color:var(--line);color:var(--ink);padding:10px 18px;font-size:15px}.btn.out:hover{border-color:var(--ink)}
+.btn.dk{background:var(--ink);color:#fff;padding:10px 18px;font-size:15px}.btn.dk:hover{background:var(--ink2)}
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:760px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px}
+.p h3{font-size:20px;color:var(--muted);font-weight:600}
+.p .n{font:800 46px var(--hd);letter-spacing:-.03em;margin:8px 0 2px}
+.p .u{color:var(--muted);font-size:15px;margin-bottom:24px}
+.p.hl{border:2px solid var(--blue)}
+.note{margin-top:22px;color:var(--muted);max-width:760px;font-size:15.5px}
+footer{background:var(--ink);color:#8FA3BA;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:#C9D3DF}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.f,.f.w{grid-column:span 6}.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:1px solid var(--line)}nav{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){.f,.f.w{grid-column:span 12}.price{grid-template-columns:1fr}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2B6CFF"/><path d="M18 26v-8h8M46 26v-8h-8M18 38v8h8M46 38v8h-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#fff"/></svg>Image Toolkit</a>
+<nav><a href="#features" data-i="nav1"></a><a href="#activation" data-i="nav2"></a><a href="#pricing" data-i="nav3"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="id" aria-pressed="false">ID</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1 data-i="h1"></h1>
+<p class="lead" data-i="lead"></p>
+<div class="btns"><a class="btn pri" href="https://github.com/xroot64bit-del/ImageToolkit/releases/download/1.0.0/ImageToolkit_Setup.exe" data-i="cta1"></a><a class="btn sec" href="#features" data-i="cta2"></a></div>
+<p class="meta" data-i="meta"></p>
+</div>
+<div class="mock" aria-hidden="true">
+<div class="tb"><i></i><i></i><i></i></div>
+<div class="photo"><span class="sun"></span><div class="crop"><b></b><b></b><b></b><b></b></div><div class="rr"></div><span class="tag" data-i="tag"></span></div>
+<div class="stat"><span>4.2 MB → 96 KB</span><span>EXIF/GPS removed</span></div>
+</div>
+</div></div>
+
+<section id="features"><div class="wrap">
+<div class="head"><h2 data-i="fh"></h2><p data-i="fp"></p></div>
+<div class="feat">
+<article class="f"><h3 data-i="f1t"></h3><p data-i="f1d"></p></article>
+<article class="f"><h3 data-i="f2t"></h3><p data-i="f2d"></p><div class="fm"><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>HEIC</span></div></article>
+<article class="f"><h3 data-i="f3t"></h3><p data-i="f3d"></p></article>
+<article class="f w"><h3 data-i="f4t"></h3><p data-i="f4d"></p>
+<div class="chips"><span>2×3</span><span>3×4</span><span>4×6</span><span>3.5×4.5</span><span>A4</span><span>F4</span><span data-i="custom"></span></div>
+<div class="sw"><i style="background:#fff"></i><i style="background:#D62828"></i><i style="background:#1D4ED8"></i><span data-i="f4s"></span></div></article>
+<article class="f"><h3 data-i="f5t"></h3><p data-i="f5d"></p></article>
+<article class="f"><h3 data-i="f6t"></h3><p data-i="f6d"></p></article>
+<article class="f"><h3 data-i="f7t"></h3><p data-i="f7d"></p></article>
+<article class="f"><h3 data-i="f8t"></h3><p data-i="f8d"></p></article>
+<article class="f"><h3 data-i="f9t"></h3><p data-i="f9d"></p></article>
+</div></div></section>
+
+<section id="activation"><div class="wrap">
+<div class="head"><h2 data-i="ah"></h2><p data-i="ap"></p></div>
+<ol class="steps">
+<li><h3 data-i="s1t"></h3><p data-i="s1d"></p></li>
+<li><h3 data-i="s2t"></h3><p data-i="s2d"></p></li>
+<li><h3 data-i="s3t"></h3><p data-i="s3d"></p></li>
+</ol>
+<div class="mail"><p><span data-i="mailp"></span><br><code id="em">putraadiatma.64bit@gmail.com</code></p>
+<button class="btn out" id="cp" type="button" data-i="copy"></button>
+<a class="btn dk" href="mailto:putraadiatma.64bit@gmail.com?subject=Request%20License%20Key" data-i="open"></a></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="head"><h2 data-i="ph"></h2><p data-i="pp"></p></div>
+<div class="price">
+<div class="p"><h3 data-i="pid"></h3><div class="n">Rp 50,000</div><div class="u" data-i="per"></div><a class="btn pri" href="mailto:putraadiatma.64bit@gmail.com?subject=Request%20License%20Key" data-i="req"></a></div>
+<div class="p hl"><h3 data-i="pin"></h3><div class="n">US$ 5.99</div><div class="u" data-i="per"></div><a class="btn pri" href="mailto:putraadiatma.64bit@gmail.com?subject=Request%20License%20Key" data-i="req"></a></div>
+</div>
+<p class="note" data-i="trial"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Image Toolkit</span><a href="mailto:putraadiatma.64bit@gmail.com">putraadiatma.64bit@gmail.com</a></div></footer>
+
+<script>
+var T={
+id:{nav1:"Fitur",nav2:"Aktivasi",nav3:"Harga",
+h1:"Foto lebih ringan, ukuran pas, siap diunggah.",
+lead:"Image Toolkit mengompres banyak foto sekaligus, mengubah ukuran dan format, menyiapkan pas foto untuk formulir, lalu menambahkan coretan dan teks langsung di aplikasi. Untuk Windows 10 dan 11.",
+cta1:"Download Image Toolkit",cta2:"Fitur",meta:"Trial gratis 30 hari berjalan otomatis saat aplikasi pertama dibuka.",tag:"Periksa",
+fh:"Semua yang Anda perlukan untuk menyiapkan foto",fp:"Dari kompresi massal sampai pas foto dengan batas ukuran file, semuanya ada dalam satu aplikasi.",
+f1t:"Kompres banyak foto sekaligus",f1d:"Tambahkan file atau satu folder penuh, atau seret dan lepas. Pantau progres dan batalkan kapan saja.",
+f2t:"Format populer",f2d:"Buka dan simpan JPG, PNG, WebP, AVIF, dan HEIC. WebP, AVIF, dan HEIC memakai encoder di folder tools.",
+f3t:"Ubah ukuran",f3d:"Atur dalam piksel dengan rasio terjaga dan opsi tidak memperbesar, atau dalam persen.",
+f4t:"Ukuran dokumen & pas foto",f4d:"Pilih ukuran siap pakai untuk pas foto dan kertas, atau tentukan sendiri dalam cm dan DPI. Tiga mode penyesuaian: potong tengah, muat dengan latar, atau regangkan. Atur juga ukuran file maksimum dalam KB, misalnya 100 KB untuk unggahan formulir.",
+custom:"Ukuran sendiri",f4s:"Latar putih, merah, atau biru",
+f5t:"Konversi format",f5d:"Ubah foto dari satu format ke format lain dalam sekali proses.",
+f6t:"Hapus metadata",f6d:"Bersihkan EXIF, GPS, dan data lain. Orientasi EXIF diterapkan dulu, sehingga foto tidak berakhir miring.",
+f7t:"Editor coretan & teks",f7d:"Gambar persegi panjang bersudut bulat dan lingkaran (garis atau isi, warna, ketebalan), atau tambahkan teks keterangan dengan ukuran dan latar yang bisa diatur.",
+f8t:"Pilih, geser, ubah",f8d:"Klik coretan atau teks untuk memilihnya, lalu geser, ubah ukuran dengan pegangan, edit isinya, atau hapus tanpa menyentuh yang lain.",
+f9t:"Crop, putar, undo",f9d:"Crop bebas atau rasio 1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16. Putar dan balik foto. Undo dan Redo untuk setiap aksi.",
+ah:"Aktivasi",ap:"Aktivasi sederhana, per komputer. Kunci aktivasi bersifat unik untuk komputer Anda.",
+s1t:"Salin Hardware ID",s1d:"Saat aplikasi meminta aktivasi, salin Hardware ID komputer Anda atau kirim langsung dengan tombol email di dialog. Lebih suka manual? Gunakan alamat di bawah dan sertakan Hardware ID lengkap.",
+s2t:"Terima kunci aktivasi",s2d:"Pengembang membuat kunci aktivasi dari Hardware ID tersebut dan mengirimkannya kepada Anda.",
+s3t:"Masukkan, selesai",s3d:"Tempel kunci atau muat file serial.key. Kunci disimpan, jadi Anda tidak perlu memasukkannya lagi.",
+mailp:"Ingin mengirim email manual? Kirim Hardware ID lengkap Anda (salin dari dialog Aktivasi) ke alamat ini:",
+copy:"Salin email",copied:"Tersalin!",open:"Buka aplikasi email",
+ph:"Harga aktivasi",pp:"Kunci aktivasi unik untuk setiap komputer. Hubungi pengembang lewat email untuk pembayaran dan permintaan kunci.",
+pid:"Indonesia",pin:"Internasional",per:"per aktivasi (satu komputer)",req:"Minta aktivasi",
+trial:"Ingin mencoba dulu? Trial gratis 30 hari dimulai otomatis saat internet tersedia. Aktivasi dengan kunci berjalan tanpa internet."},
+en:{nav1:"Features",nav2:"Activation",nav3:"Pricing",
+h1:"Lighter photos, exact sizes, ready to upload.",
+lead:"Image Toolkit compresses many photos at once, resizes and converts formats, prepares ID photos for forms, and lets you add doodles and text right in the app. For Windows 10 and 11.",
+cta1:"Download Image Toolkit",cta2:"Features",meta:"A free 30-day trial starts automatically the first time you open the app.",tag:"Check",
+fh:"Everything you need to prepare photos",fp:"From bulk compression to ID photos with a file-size limit, all in one app.",
+f1t:"Compress many photos at once",f1d:"Add files or a whole folder, or drag and drop. Watch the progress bar and cancel any time.",
+f2t:"Popular formats",f2d:"Open and save JPG, PNG, WebP, AVIF and HEIC. WebP, AVIF and HEIC use the encoders in the tools folder.",
+f3t:"Resize",f3d:"Set pixels with aspect ratio kept and a do-not-enlarge option, or use a percentage.",
+f4t:"Document sizing & ID photos",f4d:"Pick ready-made sizes for ID photos and paper, or set your own in cm and DPI. Three fit modes: center crop, fit with background, or stretch. Also set a maximum file size in KB, for example 100 KB for form uploads.",
+custom:"Custom size",f4s:"White, red or blue background",
+f5t:"Convert formats",f5d:"Turn photos from one format into another in a single run.",
+f6t:"Remove metadata",f6d:"Strip EXIF, GPS and other data. EXIF orientation is applied first, so photos don’t end up sideways.",
+f7t:"Doodle & text editor",f7d:"Draw rounded rectangles and circles (outline or filled, color, thickness), or add annotation text with adjustable size and background.",
+f8t:"Select, move, edit",f8d:"Click a doodle or text to select it, then drag it, resize it with handles, edit its content, or delete it without touching the rest.",
+f9t:"Crop, rotate, undo",f9d:"Crop free-form or at 1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16. Rotate and flip. Undo and Redo for every action.",
+ah:"Activation",ap:"Simple activation, per computer. The activation key is unique to your computer.",
+s1t:"Copy the Hardware ID",s1d:"When the app asks for activation, copy your computer’s Hardware ID or send it directly with the email button in the dialog. Prefer to email manually? Use the address below and include your full Hardware ID.",
+s2t:"Receive the activation key",s2d:"The developer creates an activation key from that Hardware ID and sends it to you.",
+s3t:"Enter it & done",s3d:"Paste the key or load the serial.key file. The key is saved, so you won’t need to enter it again.",
+mailp:"Want to send an email manually? Send your full Hardware ID (copy it from the Activation dialog) to this address:",
+copy:"Copy email",copied:"Copied!",open:"Open email app",
+ph:"Activation pricing",pp:"An activation key is unique to each computer. Contact the developer by email to pay and request your activation key.",
+pid:"Indonesia",pin:"International",per:"per activation (one computer)",req:"Request activation",
+trial:"Want to try first? A free 30-day trial starts automatically when the internet is available. Activating with a key works offline."}};
+var cur="en";
+function setLang(l){cur=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.getAttribute("data-i")]});
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+try{localStorage.setItem("lang",l)}catch(x){}}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
+var s=null;try{s=localStorage.getItem("lang")}catch(x){}
+setLang(s||((navigator.language||"").toLowerCase().indexOf("id")===0?"id":"en"));
+document.getElementById("yr").textContent=new Date().getFullYear();
+document.getElementById("cp").addEventListener("click",function(){var b=this,t=document.getElementById("em").textContent;
+function ok(){b.textContent=T[cur].copied;setTimeout(function(){b.textContent=T[cur].copy},1800)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+function fb(){var r=document.createRange();r.selectNodeContents(document.getElementById("em"));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){}}});
+</script>
+</body>
+</html>
